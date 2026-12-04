@@ -4,163 +4,158 @@
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Dart](https://img.shields.io/badge/Dart-3.0%2B-blue?logo=dart)
 
-**Aplikasi Cerdas Berbasis AI untuk Mengubah Sampah Menjadi Peluang Ekonomi dan Lingkungan**
-Download me!
-https://drive.google.com/drive/folders/1eXuLyyBEyU91HjP0GMMFgx2ljsyDYUBf?usp=drive_link
+**An AI-powered app that turns waste into economic and environmental opportunity**
+
+Earlier mobile build: https://drive.google.com/drive/folders/1eXuLyyBEyU91HjP0GMMFgx2ljsyDYUBf?usp=drive_link
+
 ---
 
-## 📋 Daftar Isi
-- [Tentang Proyek](#-tentang-proyek)
-- [Fitur Utama](#-fitur-utama)
+## 📋 Table of Contents
+- [About the Project](#-about-the-project)
+- [Key Features](#-key-features)
 - [Demo](#-demo)
 - [Tech Stack](#-tech-stack)
-- [Instalasi](#-instalasi)
-- [Penggunaan](#-penggunaan)
+- [Getting Started](#-getting-started)
+- [Deploying to Vercel](#-deploying-to-vercel)
+- [Usage](#-usage)
 - [API Documentation](#-api-documentation)
 - [Roadmap](#-roadmap)
-- [Kontributor](#-kontributor)
-- [Lisensi](#-lisensi)
-- [Kontak](#-kontak)
+- [Contributors](#-contributors)
+- [License](#-license)
+- [Contact](#-contact)
 
 ---
 
-## 🌳 Tentang Proyek
-Di balik setiap botol bekas yang terbuang, ada tangan pemulung yang berjuang untuk makan hari ini. Namun, tanpa informasi yang adil, mereka seringkali dibayar terlalu murah atau bahkan tidak menyadari potensi nilai dari apa yang mereka kumpulkan. Masalah ini menyentuh dua titik krusial: ketimpangan akses ekonomi di sektor informal dan potensi lingkungan yang terbuang.
+## 🌳 About the Project
+Behind every discarded bottle there is a scavenger working to earn a living today. Without fair information, they are often underpaid or unaware of the value of what they collect. This problem touches two critical points: unequal economic access in the informal sector and wasted environmental potential.
 
-**Trashcash** adalah solusi inovatif yang mengubah foto sampah menjadi uang, dengan bantuan AI yang mengenali jenis, menilai harga, dan menghubungkan ke pembeli terdekat. Aplikasi ini dirancang untuk memberdayakan pemulung dan masyarakat umum dalam menciptakan ekonomi sirkular yang berkelanjutan.
+**Trashcash** turns a photo of waste into money. AI identifies the material, estimates its weight and price, and suggests upcycling ideas. The app is built to empower scavengers and everyday people to take part in a sustainable circular economy.
+
+The app is **web-first**: it has a desktop layout with a sidebar and falls back to a mobile layout with a bottom navigation bar on small screens.
 
 ---
 
-## ✨ Fitur Utama
+## ✨ Key Features
 
-### 🤖 **Identifikasi Sampah Instan dengan AI**
-- Teknologi computer vision untuk mengenali jenis sampah dari foto
-- Klasifikasi otomatis: plastik, kertas, logam, kaca, dan organik
-- Akurasi tinggi dengan database sampah Indonesia
+### 🤖 **Instant AI Waste Identification**
+- Take a photo (webcam on desktop, camera or gallery on mobile) and get the waste type, estimated weight with unit (kg, gram, sacks, pcs) and estimated price
+- Powered by the Google Gemini vision API through a small serverless endpoint
+- Results are editable before saving
 
-### 💰 **Analisis Nilai Ekonomi Real-time**
-- Estimasi harga pasar terkini berdasarkan lokasi
-- Perbandingan harga dari berbagai pengepul
-- Kalkulator potensi pendapatan bulanan
+### 💰 **Economic Value Estimates**
+- Estimated market price per scan
+- Upcycling ideas with estimated resale value
 
-### 🛒 **Marketplace Sampah Terpadu**
-- Platform jual-beli sampah terpilah
-- Sistem rating dan review untuk pengepul
-- Notifikasi harga terbaik di sekitar
+### 🛒 **Waste Marketplace**
+- Browse sorted waste and recycled goods with category filters and search
+- Working shopping cart with checkout (sample data for now)
 
-### 🌱 **Komunitas & Edukasi Upcycling**
-- Ide kreatif mengubah sampah jadi barang bernilai
-- Tutorial step-by-step pembuatan kerajinan
-- Forum diskusi dan berbagi pengalaman
+### 🌱 **Community & Upcycling**
+- Creative ideas for turning waste into valuable items
+- Posts, comments and discussion (sample data for now)
 
-### 📊 **Dashboard Dampak Personal**
-- Tracking sampah yang berhasil didaur ulang
-- Perhitungan jejak karbon yang dikurangi
-- Gamifikasi dengan poin dan achievement
+### 🗺️ **Nearby Collection Points**
+- Interactive map built on OpenStreetMap (no API key required)
+
+### 📊 **Personal Impact**
+- Profile, transaction history and recycling stats
 
 ---
 
 ## 📱 Demo
 
-![Demo App](still_progress)
+> **Demo video:** link to be added
 
-> **Demo Video:** [Link ke video demo akan ditambahkan]
-
-### Screenshot Aplikasi:
-| Scan Sampah | Hasil Analisis | Komunitas |
-|-------------|----------------|-----------|
-| ![Scan](assets/scan.gif) | ![Analysis](assets/hasil_analisis.gif) | ![Market](assets/komunitas.gif) |
-
-*Lihat bagaimana AI kami bekerja dalam hitungan detik!*
+| Scan Waste | Analysis Result | Community |
+|------------|-----------------|-----------|
+| ![Scan](assets/scan.gif) | ![Analysis](assets/hasil_analisis.gif) | ![Community](assets/komunitas.gif) |
 
 ---
 
-## **Frontend (Mobile App)**
-- **Flutter** - Framework utama untuk UI modern dan responsif
-- **Dart** - Bahasa pemrograman untuk logika aplikasi
-- **Lottie** - Animasi interaktif dan loading states
+## 🛠️ Tech Stack
 
-### 🌐 **Backend & Database**
-- **PHP** - Server-side API development
-- **MySQL** - Database relasional untuk data terstruktur
-- **phpMyAdmin** - Database management tool
+### **Frontend**
+- **Flutter** (web first, mobile compatible): UI framework
+- **Dart**: application logic
+- **flutter_map + OpenStreetMap**: maps
+- **camera / image_picker**: live webcam and photo capture
+- **Lottie**: animations
 
-### 🤖 **AI & Machine Learning**
-- **TensorFlow Lite** - On-device image classification
-- **Gemini API** - Cloud-based AI untuk analisis lanjutan
-- **Python** - Model training dan data processing
+### 🌐 **Backend**
+- **Vercel Serverless Function** (`api/scan.js`): the only backend; keeps the AI key off the client
+- No database for now; data is sample data or stored locally on the device
 
-### �🛠️ **Development Tools**
-- **Visual Studio Code** - Primary code editor
-- **Android Studio** - Android development environment
-- **GitHub** - Version control dan kolaborasi
-- **Figma** - UI/UX design tool
+### 🤖 **AI**
+- **Google Gemini API** (Google AI Studio key): image analysis for waste type, weight, unit and price
+
+### 🧰 **Development Tools**
+- Visual Studio Code, Android Studio, GitHub, Figma
 
 ---
 
-## 🚀 Instalasi
+## 🚀 Getting Started
 
 ### Prerequisites
-Pastikan sistem Anda memiliki:
 - **Git**
 - **Flutter SDK** (v3.10.0+)
-- **Android Studio** atau **VS Code**
-- **Android Emulator** atau perangkat Android fisik
-- **XAMPP/MAMP** (untuk development lokal)
+- **Node.js** (to run the local server)
+- A **Gemini API key** from [Google AI Studio](https://aistudio.google.com/apikey)
 
-### Langkah Instalasi
-
-#### 1. Clone Repository
+### 1. Clone the repository
 ```bash
-git clone https://github.com/your-username/trashcash.git
+git clone https://github.com/jovansitungkir30-dot/trashcash.git
 cd trashcash
 ```
 
-#### 2. Setup Backend & Database
-```bash
-# Jalankan XAMPP/MAMP
-# Buat database 'trashcash' di phpMyAdmin
-# Import file database/trashcash.sql
-```
-
-#### 3. Konfigurasi API Keys
-Buat file `.env` di folder backend:
-```env
-OPENAI_API_KEY="your_openai_key_here"
-GEMINI_API_KEY="your_gemini_key_here"
-```
-
-#### 4. Setup Flutter App
+### 2. Install dependencies and build the web app
 ```bash
 flutter pub get
-flutter run
+flutter build web
 ```
 
-#### 5. Konfigurasi API URL
-Edit `lib/constants.dart`:
-```dart
-// Untuk Android Emulator
-const String apiBaseUrl = 'http://10.0.2.2/backend/api';
+### 3. Run locally with the AI endpoint
+The local server serves `build/web` and forwards `/api/scan` to `api/scan.js`.
 
-// Untuk device fisik (gunakan IP lokal)
-// const String apiBaseUrl = 'http://192.168.1.xxx/backend/api';
+```bash
+# macOS / Linux
+GEMINI_API_KEY="your_gemini_key_here" node dev-server.js
+
+# Windows PowerShell
+$env:GEMINI_API_KEY="your_gemini_key_here"; node dev-server.js
 ```
+
+Open http://localhost:8080.
+
+> The live webcam needs HTTPS or `localhost`. Never commit your API key.
+
+Optional: set `GEMINI_MODEL` to force a specific Gemini model. By default the endpoint tries several models and falls back automatically.
 
 ---
 
-## 📖 Penggunaan
+## ☁️ Deploying to Vercel
 
-### 1. **Scan Sampah** 📸
-Buka aplikasi dan tekan tombol "Scan". Arahkan kamera ke sampah untuk identifikasi otomatis.
+1. Build the web app: `flutter build web`
+2. Install and log in: `npm i -g vercel` then `vercel login`
+3. Add the key: `vercel env add GEMINI_API_KEY`
+4. Deploy: `vercel --prod`
 
-### 2. **Analisis Results** 💡
-Dapatkan informasi lengkap: jenis sampah, estimasi harga, dan ide upcycling dalam hitungan detik.
+`vercel.json` serves `build/web` as static files and `api/scan.js` as the serverless function.
+
+---
+
+## 📖 Usage
+
+### 1. **Scan Waste** 📸
+Press the camera button, then take or choose a photo of your waste.
+
+### 2. **Review the Result** 💡
+Get the waste type, estimated weight, price and upcycling ideas within seconds. Edit any value before saving.
 
 ### 3. **Marketplace** 🛒
-Jual sampah terpilah ke pengepul terdekat atau cari pembeli dengan harga terbaik.
+Browse items, add them to your cart and check out.
 
-### 4. **Komunitas** 🌱
-Berbagi pengalaman, tutorial DIY, dan inspirasi upcycling dengan komunitas.
+### 4. **Community** 🌱
+Share experiences, DIY tutorials and upcycling inspiration.
 
 ---
 
@@ -168,117 +163,104 @@ Berbagi pengalaman, tutorial DIY, dan inspirasi upcycling dengan komunitas.
 
 ### Base URL
 ```
-http://localhost/backend/api
+/api
 ```
 
 ### Endpoints
 
-#### **GET** `/materials/{material_id}`
-Mendapatkan informasi detail material
+#### **POST** `/api/scan`
+Upload a photo for AI analysis.
+
+Request:
 ```json
 {
-  "status": "success",
-  "data": {
-    "material_id": "botol_plastik",
-    "nama": "Botol Plastik PET",
-    "harga_kg": "Rp 800 - Rp 1.200",
-    "dampak_lingkungan": "300+ tahun untuk terurai",
-    "ide_upcycling": 15
-  }
+  "image": "base64_encoded_image"
 }
 ```
 
-#### **POST** `/scan`
-Upload gambar untuk identifikasi AI
+Response:
 ```json
 {
-  "image": "base64_encoded_image",
-  "location": "lat,lng"
-}
-```
-
-#### **GET** `/marketplace`
-Daftar pengepul terdekat
-```json
-{
-  "pengepul": [
-    {
-      "nama": "UD Maju Jaya",
-      "jarak": "1.2 km",
-      "rating": 4.8,
-      "harga_plastik": 1200
-    }
+  "type": "Plastic Bottles",
+  "weight": 15,
+  "unit": "kg",
+  "price": 60000,
+  "ideas": [
+    { "title": "Bottle planter", "estimatedPrice": 25000 }
   ]
 }
 ```
 
+- `unit` is always one of `kg`, `gram`, `sacks`, `pcs`
+- `price` is in Indonesian Rupiah (IDR)
+- Errors return a JSON body with an `error` message
 
 ---
 
 ## 🗺️ Roadmap
 
-Visi jangka panjang pengembangan **Trashcash** untuk menciptakan dampak sosial dan lingkungan yang berkelanjutan:
+The long-term vision for **Trashcash** is lasting social and environmental impact:
 
-### Phase 1: MVP & Validasi (Q1 2025) ✅
-- [ ] Aplikasi mobile dengan fitur scan AI
-- [ ] Marketplace basic untuk jual-beli sampah
-- [ ] Komunitas dan sistem edukasi
-- [ ] Testing dengan 100+ pengguna awal
+### Phase 1: MVP & Validation (Q1 2025)
+- [x] Web and mobile app with AI scan
+- [x] Basic marketplace for buying and selling waste
+- [x] Community and education section
+- [ ] Testing with 100+ early users
 
 ### Phase 2: Enhanced Marketplace (Q2 2025)
-- [ ] Sistem pembayaran digital terintegrasi
-- [ ] Logistik dan pickup service
-- [ ] Rating system untuk pengepul
-- [ ] Ekspansi ke 5 kota besar
+- [ ] Integrated digital payments
+- [ ] Logistics and pickup service
+- [ ] Rating system for collectors
+- [ ] Expansion to 5 major cities
 
 ### Phase 3: AI Enhancement (Q3 2025)
-- [ ] Model AI dengan akurasi 95%+
-- [ ] Deteksi 50+ kategori sampah
-- [ ] Estimasi harga real-time berdasarkan demand
-- [ ] Integrasi dengan IoT smart bins
+- [ ] AI model with 95%+ accuracy
+- [ ] Detection of 50+ waste categories
+- [ ] Real-time price estimation based on demand
+- [ ] Integration with IoT smart bins
 
 ### Phase 4: Strategic Partnerships (Q4 2025)
-- [ ] Kerjasama dengan bank sampah nasional
-- [ ] Partnership dengan industri daur ulang
-- [ ] Integrasi dengan program CSR perusahaan
-- [ ] Sertifikasi dari Kementerian Lingkungan
+- [ ] Partnerships with national waste banks
+- [ ] Partnerships with the recycling industry
+- [ ] Integration with corporate CSR programs
+- [ ] Certification from the Ministry of Environment
 
 ### Phase 5: National Scale (2026)
-- [ ] Ekspansi ke 50+ kota di Indonesia
-- [ ] Platform B2B untuk industri
+- [ ] Expansion to 50+ cities in Indonesia
+- [ ] B2B platform for industry
 - [ ] Carbon credit marketplace
-- [ ] Export ke negara ASEAN
+- [ ] Expansion to ASEAN countries
 
 ---
 
-## 👥 Kontributor
+## 👥 Contributors
 
-Dikembangkan dengan ❤️ oleh tim passionate developer dan environmentalist:
+Built with ❤️ by a team of passionate developers and environmentalists:
 
-| Nama | Role | Kontribusi |
-|------|------|------------|
+| Name | Role | Contribution |
+|------|------|--------------|
 | **Johanes Enda** | Project Lead & Full-Stack Developer | Architecture, Backend API, AI Integration |
 | **Jonathan Kevin** | Mobile Developer | Flutter UI/UX, State Management |
-| **Jovan Diego** | Bussiness Model | Computer Vision, Model Training |
+| **Jovan Diego** | Business Model | Computer Vision, Model Training |
 | **Joshua Pratama** | Data Collection | User Interface, User Experience Design |
 | **David Sam** | Backend Developer | Database Design, API Development |
 
-### Cara Berkontribusi
-1. Fork repository ini
-2. Buat branch fitur baru (`git checkout -b feature/AmazingFeature`)
-3. Commit perubahan (`git commit -m 'Add some AmazingFeature'`)
-4. Push ke branch (`git push origin feature/AmazingFeature`)
-5. Buat Pull Request
+### How to Contribute
+1. Fork this repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
 ---
 
-## 📄 Lisensi
+## 📄 License
 
 Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
-## 📞 Kontak
+## 📞 Contact
 
 **Team Trashcash**
 - 📧 Email: team.trashcash@gmail.com
@@ -286,11 +268,11 @@ Distributed under the MIT License. See `LICENSE` for more information.
 - 📱 Instagram: [@trashcash.official](https://instagram.com/trashcash.official)
 - 💼 LinkedIn: [Trashcash Team](https://linkedin.com/company/trashcash)
 
-**Project Youtube:** [https://github.com/your-username/trashcash](https://github.com/your-username/trashcash)
+**Repository:** [github.com/jovansitungkir30-dot/trashcash](https://github.com/jovansitungkir30-dot/trashcash)
 
 ---
 
 <div align="center">
-  <p><strong>Mari bersama-sama mengubah sampah menjadi berkah! 🌱♻️</strong></p>
+  <p><strong>Let's turn waste into blessings together! 🌱♻️</strong></p>
   <p><em>"Every piece of trash is a treasure waiting to be discovered"</em></p>
 </div>
