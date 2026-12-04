@@ -1,4 +1,4 @@
-# Trashcash ♻️
+﻿# Trashcash ♻️
 
 ![Flutter](https://img.shields.io/badge/Flutter-3.10%2B-blue?logo=flutter)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -6,14 +6,11 @@
 
 **An AI-powered app that turns waste into economic and environmental opportunity**
 
-Earlier mobile build: https://drive.google.com/drive/folders/1eXuLyyBEyU91HjP0GMMFgx2ljsyDYUBf?usp=drive_link
-
 ---
 
 ## 📋 Table of Contents
 - [About the Project](#-about-the-project)
 - [Key Features](#-key-features)
-- [Demo](#-demo)
 - [Tech Stack](#-tech-stack)
 - [Getting Started](#-getting-started)
 - [Deploying to Vercel](#-deploying-to-vercel)
@@ -59,16 +56,6 @@ The app is **web-first**: it has a desktop layout with a sidebar and falls back 
 
 ### 📊 **Personal Impact**
 - Profile, transaction history and recycling stats
-
----
-
-## 📱 Demo
-
-> **Demo video:** link to be added
-
-| Scan Waste | Analysis Result | Community |
-|------------|-----------------|-----------|
-| ![Scan](assets/scan.gif) | ![Analysis](assets/hasil_analisis.gif) | ![Community](assets/komunitas.gif) |
 
 ---
 
