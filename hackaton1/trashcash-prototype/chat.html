@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrashCash - Chat</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .chat-detail {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-height: 100vh;
+        }
+        
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: white;
+            border-bottom: 1px solid var(--neutral-gray-light);
+        }
+        
+        .chat-header .back-btn {
+            background: none;
+            border: none;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+        
+        .chat-header .back-btn:hover {
+            background: var(--neutral-gray-light);
+        }
+        
+        .contact-info {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .contact-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--neutral-gray-light);
+        }
+        
+        .contact-details h3 {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+        
+        .contact-rating {
+            font-size: 14px;
+            color: var(--cuan-yellow);
+        }
+        
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+        
+        .message {
+            margin-bottom: 16px;
+            display: flex;
+        }
+        
+        .message.sent {
+            justify-content: flex-end;
+        }
+        
+        .message-bubble {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 16px;
+            line-height: 1.4;
+        }
+        
+        .message.received .message-bubble {
+            background: white;
+            color: var(--neutral-gray-dark);
+            border-bottom-left-radius: 4px;
+        }
+        
+        .message.sent .message-bubble {
+            background: var(--eco-green);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+        
+        .message-time {
+            font-size: 12px;
+            color: var(--neutral-gray-medium);
+            margin-top: 4px;
+            text-align: right;
+        }
+        
+        .message.received .message-time {
+            text-align: left;
+        }
+        
+        .quick-replies {
+            padding: 16px;
+            border-bottom: 1px solid var(--neutral-gray-light);
+            background: white;
+        }
+        
+        .quick-reply-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .quick-reply-btn {
+            background: var(--neutral-gray-light);
+            border: none;
+            padding: 8px 12px;
+            border-radius: 16px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .quick-reply-btn:hover {
+            background: var(--eco-green);
+            color: white;
+        }
+        
+        .transaction-banner {
+            background: linear-gradient(135deg, var(--cuan-yellow), #e67e22);
+            color: white;
+            padding: 12px 16px;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .transaction-banner:hover {
+            background: linear-gradient(135deg, #e67e22, var(--cuan-yellow));
+        }
+        
+        .chat-input-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: white;
+            border-top: 1px solid var(--neutral-gray-light);
+        }
+        
+        .chat-input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 1px solid var(--neutral-gray-light);
+            border-radius: 24px;
+            font-size: 16px;
+            outline: none;
+        }
+        
+        .chat-input:focus {
+            border-color: var(--eco-green);
+        }
+        
+        .send-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--eco-green);
+            border: none;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .send-btn:hover {
+            background: #229954;
+        }
+        
+        .send-btn:disabled {
+            background: var(--neutral-gray-light);
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <div class="chat-detail">
+            <!-- Chat Header -->
+            <div class="chat-header">
+                <button class="back-btn" onclick="goBack()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="m15 18-6-6 6-6"/>
+                    </svg>
+                </button>
+                <div class="contact-info">
+                    <div class="contact-avatar"></div>
+                    <div class="contact-details">
+                        <h3>Pak Budi</h3>
+                        <div class="contact-rating">⭐ 4.6 (8 transaksi)</div>
+                    </div>
+                </div>
+                <button class="btn-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="1"/>
+                        <circle cx="19" cy="12" r="1"/>
+                        <circle cx="5" cy="12" r="1"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <!-- Transaction Banner -->
+            <div class="transaction-banner" onclick="markTransactionComplete()">
+                ✅ Tandai Transaksi Selesai
+            </div>
+            
+            <!-- Quick Replies -->
+            <div class="quick-replies">
+                <div class="quick-reply-buttons">
+                    <button class="quick-reply-btn" onclick="sendQuickReply('Masih tersedia?')">Masih tersedia?</button>
+                    <button class="quick-reply-btn" onclick="sendQuickReply('Bisa jemput sekarang?')">Bisa jemput sekarang?</button>
+                    <button class="quick-reply-btn" onclick="sendQuickReply('Harga berapa?')">Harga berapa?</button>
+                </div>
+            </div>
+            
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="message received">
+                    <div>
+                        <div class="message-bubble">Halo! Saya tertarik dengan kardus yang Anda jual. Masih tersedia?</div>
+                        <div class="message-time">10:15</div>
+                    </div>
+                </div>
+                
+                <div class="message sent">
+                    <div>
+                        <div class="message-bubble">Halo! Masih tersedia kok. Kardusnya sekitar 5kg</div>
+                        <div class="message-time">10:18</div>
+                    </div>
+                </div>
+                
+                <div class="message received">
+                    <div>
+                        <div class="message-bubble">Harga berapa ya?</div>
+                        <div class="message-time">10:20</div>
+                    </div>
+                </div>
+                
+                <div class="message sent">
+                    <div>
+                        <div class="message-bubble">Buka nego aja. Biasanya kardus harga 2000-2500 per kg. Gimana kalau 10rb total?</div>
+                        <div class="message-time">10:22</div>
+                    </div>
+                </div>
+                
+                <div class="message received">
+                    <div>
+                        <div class="message-bubble">Oke deal! Saya bisa ke sana jam 2 siang ini</div>
+                        <div class="message-time">10:25</div>
+                    </div>
+                </div>
+                
+                <div class="message sent">
+                    <div>
+                        <div class="message-bubble">Siap! Alamatnya Jl. Raya Ciseeng No 45. Nanti WA aja kalau sudah sampai</div>
+                        <div class="message-time">10:28</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <input type="text" class="chat-input" id="messageInput" placeholder="Ketik pesan..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()" disabled>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"/>
+                        <polygon points="22,2 15,22 11,13 2,9"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="rating-header">
+                <div class="contact-avatar" style="width: 60px; height: 60px; margin: 0 auto 16px;"></div>
+                <h3>Bagaimana pengalaman transaksimu?</h3>
+                <p>Berikan rating untuk Pak Budi</p>
+            </div>
+            
+            <div class="rating-stars" style="text-align: center; margin: 24px 0;">
+                <button class="star-btn" data-rating="1">⭐</button>
+                <button class="star-btn" data-rating="2">⭐</button>
+                <button class="star-btn" data-rating="3">⭐</button>
+                <button class="star-btn" data-rating="4">⭐</button>
+                <button class="star-btn" data-rating="5">⭐</button>
+            </div>
+            
+            <textarea class="review-input" placeholder="Tulis ulasan (opsional)" rows="3"></textarea>
+            
+            <button class="btn-primary full-width" onclick="submitRating()">Kirim Rating</button>
+        </div>
+    </div>
+    
+    <div id="overlay" class="overlay hidden"></div>
+    
+    <script>
+        const messageInput = document.getElementById('messageInput');
+        const sendBtn = document.getElementById('sendBtn');
+        const chatMessages = document.getElementById('chatMessages');
+        const ratingModal = document.getElementById('ratingModal');
+        const overlay = document.getElementById('overlay');
+        
+        let selectedRating = 0;
+        
+        // Enable/disable send button based on input
+        messageInput.addEventListener('input', function() {
+            sendBtn.disabled = this.value.trim() === '';
+        });
+        
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !sendBtn.disabled) {
+                sendMessage();
+            }
+        }
+        
+        function sendMessage() {
+            const message = messageInput.value.trim();
+            if (message === '') return;
+            
+            // Add message to chat
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message sent';
+            messageDiv.innerHTML = `
+                <div>
+                    <div class="message-bubble">${message}</div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            
+            // Clear input
+            messageInput.value = '';
+            sendBtn.disabled = true;
+            
+            // Simulate response (in real app, this would be real-time)
+            setTimeout(() => {
+                addReceivedMessage("Oke, terima kasih!");
+            }, 1000 + Math.random() * 2000);
+        }
+        
+        function sendQuickReply(message) {
+            messageInput.value = message;
+            sendBtn.disabled = false;
+            sendMessage();
+        }
+        
+        function addReceivedMessage(message) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'message received';
+            messageDiv.innerHTML = `
+                <div>
+                    <div class="message-bubble">${message}</div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+        
+        function getCurrentTime() {
+            const now = new Date();
+            return now.getHours().toString().padStart(2, '0') + ':' + 
+                   now.getMinutes().toString().padStart(2, '0');
+        }
+        
+        function markTransactionComplete() {
+            if (confirm('Apakah transaksi sudah selesai?')) {
+                showRatingModal();
+            }
+        }
+        
+        function showRatingModal() {
+            overlay.classList.remove('hidden');
+            ratingModal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideRatingModal() {
+            overlay.classList.add('hidden');
+            ratingModal.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+        
+        // Rating stars functionality
+        document.querySelectorAll('.star-btn').forEach((star, index) => {
+            star.addEventListener('click', function() {
+                selectedRating = parseInt(this.dataset.rating);
+                updateStarDisplay();
+            });
+            
+            star.addEventListener('mouseover', function() {
+                const rating = parseInt(this.dataset.rating);
+                highlightStars(rating);
+            });
+        });
+        
+        document.querySelector('.rating-stars').addEventListener('mouseleave', function() {
+            updateStarDisplay();
+        });
+        
+        function highlightStars(rating) {
+            document.querySelectorAll('.star-btn').forEach((star, index) => {
+                if (index < rating) {
+                    star.style.color = '#F39C12';
+                    star.style.fontSize = '32px';
+                } else {
+                    star.style.color = '#ddd';
+                    star.style.fontSize = '28px';
+                }
+            });
+        }
+        
+        function updateStarDisplay() {
+            highlightStars(selectedRating);
+        }
+        
+        function submitRating() {
+            if (selectedRating === 0) {
+                alert('Pilih rating terlebih dahulu');
+                return;
+            }
+            
+            const review = document.querySelector('.review-input').value;
+            
+            // Simulate rating submission
+            hideRatingModal();
+            
+            setTimeout(() => {
+                alert(`Rating ${selectedRating} bintang berhasil dikirim!`);
+                // In real app, this would redirect or update UI
+                goBack();
+            }, 500);
+        }
+        
+        function goBack() {
+            // In real app, this would use proper navigation
+            window.history.back() || (window.location.href = 'index.html');
+        }
+        
+        // Close modal when clicking overlay
+        overlay.addEventListener('click', hideRatingModal);
+        
+        // Auto-scroll to bottom on load
+        document.addEventListener('DOMContentLoaded', function() {
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+    </script>
+    
+    <style>
+        .rating-header {
+            text-align: center;
+            padding: 24px;
+        }
+        
+        .rating-header h3 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .rating-header p {
+            color: var(--neutral-gray-medium);
+        }
+        
+        .star-btn {
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #ddd;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            margin: 0 4px;
+        }
+        
+        .star-btn:hover {
+            transform: scale(1.2);
+        }
+        
+        .review-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--neutral-gray-light);
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 16px;
+            resize: vertical;
+            margin: 16px 0 24px;
+        }
+        
+        .review-input:focus {
+            outline: none;
+            border-color: var(--eco-green);
+        }
+    </style>
+</body>
+</html>

@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TrashCash - Marketplace sampah untuk menghubungkan penjual sampah dengan pengepul">
+    <meta name="theme-color" content="#27AE60">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="TrashCash">
+    <title>TrashCash - Marketplace Sampah</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgdmlld0JveD0iMCAwIDE5MiAxOTIiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3Qgd2lkdGg9IjE5MiIgaGVpZ2h0PSIxOTIiIHJ4PSIyNCIgZmlsbD0iIzI3QUU2MCIvPjx0ZXh0IHg9Ijk2IiB5PSIxMTAiIGZvbnQtc2l6ZT0iNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiPjwvdGV4dD48L3N2Zz4=">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Main App Container -->
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="header-title">Beranda</h1>
+            <div class="header-actions">
+                <button class="btn-icon" onclick="showSearch()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="8"/>
+                        <path d="m21 21-4.35-4.35"/>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Welcome Section -->
+            <section class="welcome-section">
+                <div class="welcome-card">
+                    <h2>Selamat datang, Lena! 👋</h2>
+                    <p>Yuk, ubah sampahmu jadi cuan hari ini</p>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">♻️</div>
+                        <div class="stat-info">
+                            <span class="stat-number">12</span>
+                            <span class="stat-label">Transaksi</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">💰</div>
+                        <div class="stat-info">
+                            <span class="stat-number">350K</span>
+                            <span class="stat-label">Total Cuan</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">⭐</div>
+                        <div class="stat-info">
+                            <span class="stat-number">4.8</span>
+                            <span class="stat-label">Rating</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recent Offers -->
+            <section class="recent-section">
+                <div class="section-header">
+                    <h3>Tawaran Terbaru</h3>
+                    <button class="btn-text" onclick="showAllOffers()">Lihat Semua</button>
+                </div>
+                <div class="offers-grid" id="offersGrid">
+                    <!-- Offers will be dynamically loaded here -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Floating Action Button -->
+        <div class="fab-container">
+            <button class="fab" id="sellButton">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Jual Sampah</span>
+            </button>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" onclick="showHome()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/>
+                </svg>
+                <span>Beranda</span>
+            </button>
+            <button class="nav-item" onclick="showSearch()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+                <span>Cari</span>
+            </button>
+            <button class="nav-item" onclick="showChat()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+                <span>Chat</span>
+            </button>
+            <button class="nav-item" onclick="showProfile()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>Profil</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals and Overlays -->
+    <div id="overlay" class="overlay hidden"></div>
+    
+    <!-- Camera Modal -->
+    <div id="cameraModal" class="modal hidden">
+        <div class="modal-content camera-modal">
+            <div class="camera-header">
+                <button class="btn-icon" onclick="closeCameraModal()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <h3>Ambil Foto Sampah</h3>
+            </div>
+            <div class="camera-preview">
+                <div class="camera-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                        <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11z"/>
+                        <circle cx="12" cy="13" r="4"/>
+                    </svg>
+                    <p>Arahkan kamera ke sampah</p>
+                </div>
+            </div>
+            <div class="camera-controls">
+                <button class="btn-secondary">Galeri</button>
+                <button class="btn-camera" onclick="takePicture()">
+                    <div class="camera-shutter"></div>
+                </button>
+                <button class="btn-secondary">Flash</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Photo Preview Modal -->
+    <div id="photoPreviewModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="btn-icon" onclick="closePhotoPreview()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <h3>Detail Sampah</h3>
+            </div>
+            <div class="photo-preview">
+                <img id="previewImage" src="" alt="Preview sampah">
+            </div>
+            <form class="trash-form">
+                <div class="form-group">
+                    <label>Jenis Sampah</label>
+                    <input type="text" id="trashType" value="Kardus" placeholder="Jenis sampah">
+                    <small>Terdeteksi otomatis oleh AI</small>
+                </div>
+                <div class="form-group">
+                    <label>Estimasi Berat</label>
+                    <div class="input-group">
+                        <input type="number" id="trashWeight" placeholder="0" min="0">
+                        <select id="weightUnit">
+                            <option value="kg">kg</option>
+                            <option value="karung">karung</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Lokasi</label>
+                    <input type="text" value="Ciseeng, Kab. Bogor" readonly>
+                    <small>Terdeteksi otomatis dari GPS</small>
+                </div>
+                <div class="form-group">
+                    <label>Harga</label>
+                    <div class="price-options">
+                        <button type="button" class="price-option active" data-price="nego">Buka Nego</button>
+                        <button type="button" class="price-option" data-price="market">Ikuti Harga Pasar</button>
+                        <button type="button" class="price-option" data-price="custom">Tentukan Sendiri</button>
+                    </div>
+                    <input type="number" id="customPrice" placeholder="Masukkan harga" class="hidden">
+                </div>
+                <button type="button" class="btn-primary full-width" onclick="showPreview()">Lanjut ke Pratinjau</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Publish Preview Modal -->
+    <div id="publishPreviewModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button class="btn-icon" onclick="closePublishPreview()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <h3>Pratinjau Tawaran</h3>
+            </div>
+            <div class="publish-preview">
+                <div class="offer-card" id="previewCard">
+                    <!-- Preview card will be generated here -->
+                </div>
+                <p class="preview-note">Ini adalah tampilan yang akan dilihat pengepul</p>
+                <button class="btn-primary full-width" onclick="publishOffer()">Publikasikan Sekarang</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal hidden">
+        <div class="modal-content success-modal">
+            <div class="success-icon">✅</div>
+            <h3>Mantap! Tawaranmu sudah tayang</h3>
+            <p>Pengepul di sekitarmu bisa melihat tawaranmu sekarang</p>
+            <button class="btn-primary" onclick="closeSuccessModal()">Oke, Siap!</button>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

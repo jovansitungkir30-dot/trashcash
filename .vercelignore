@@ -1,0 +1,14 @@
+android
+ios
+linux
+macos
+windows
+hackaton1
+lib
+test
+.dart_tool
+.vscode
+assets
+*.json.bak
+dev-server.js
+.env*

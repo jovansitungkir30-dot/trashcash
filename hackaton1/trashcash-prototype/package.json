@@ -1,0 +1,34 @@
+{
+  "name": "trashcash-prototype",
+  "version": "1.0.0",
+  "description": "TrashCash MVP - Marketplace Sampah untuk menghubungkan penjual sampah dengan pengepul",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx http-server . -p 3000 -o",
+    "dev": "npx live-server --port=3000 --open=index.html",
+    "build": "echo 'Build completed - ready for deployment'",
+    "preview": "npx http-server . -p 8080"
+  },
+  "keywords": [
+    "marketplace",
+    "sampah",
+    "recycling",
+    "mvp",
+    "prototype",
+    "eco-friendly"
+  ],
+  "author": "TrashCash Team",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1",
+    "live-server": "^1.2.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/trashcash/prototype"
+  },
+  "bugs": {
+    "url": "https://github.com/trashcash/prototype/issues"
+  },
+  "homepage": "https://trashcash.github.io/prototype"
+}

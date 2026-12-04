@@ -1,0 +1,207 @@
+Tentu, ini adalah rancangan lengkap UI/UX untuk aplikasi "TrashCash" fase MVP berdasarkan brief yang telah diberikan. Dokumen ini mencakup Sistem Desain (UI Kit) dan Desain Alur Layar yang siap untuk dijadikan dasar implementasi.
+
+Dokumen Desain UI/UX: TrashCash MVP
+1. Sistem Desain (UI Kit) "TrashCash"
+Sistem ini dirancang untuk memastikan konsistensi visual dan fungsional di seluruh aplikasi, dengan menanamkan kepribadian brand yang Memberdayakan, Terpercaya, Praktis, dan Ramah Lingkungan.
+
+1.1. Palet Warna
+Peran
+
+Warna
+
+Kode Hex
+
+Penggunaan
+
+Primary
+
+EcoGreen
+
+#27AE60
+
+Tombol CTA, ikon aktif, header, elemen interaktif utama.
+
+Secondary
+
+CuanYellow
+
+#F39C12
+
+Badge, highlight harga, rating bintang, notifikasi informatif.
+
+Netral - Latar
+
+NeutralWhite
+
+#FFFFFF
+
+Latar belakang utama aplikasi.
+
+Netral - Latar Alt
+
+NeutralGrayLight
+
+#F2F2F7
+
+Latar belakang input field, pemisah, kartu.
+
+Netral - Teks Utama
+
+NeutralGrayDark
+
+#1C1C1E
+
+Judul, teks bodi utama.
+
+Netral - Teks Sub
+
+NeutralGrayMedium
+
+#8A8A8E
+
+Teks deskripsi sekunder, caption, placeholder.
+
+Sistem - Error
+
+ErrorRed
+
+#E74C3C
+
+Notifikasi error, pesan peringatan.
+
+Sistem - Info
+
+InfoBlue
+
+#007AFF
+
+Link, informasi tambahan.
+
+
+Ekspor ke Spreadsheet
+1.2. Tipografi
+Font Family: Plus Jakarta Sans. Dipilih karena modern, sangat mudah dibaca di berbagai ukuran, dan memiliki banyak variasi ketebalan (weight).
+
+Hierarki Teks:
+
+Heading 1 (Judul Halaman): 28px, Bold
+
+Heading 2 (Judul Bagian/Kartu): 22px, Bold
+
+Body (Teks Utama): 17px, Regular
+
+Body Bold (Teks Penting): 17px, SemiBold
+
+Button Text: 17px, SemiBold
+
+Caption (Teks Kecil/Info): 14px, Regular
+
+1.3. Ikonografi
+Gaya: Line icons yang bersih dan minimalis untuk status non-aktif. Solid icons dengan warna EcoGreen untuk status aktif (misalnya pada bottom navigation).
+
+Daftar Ikon Kunci: home, search, map, chat-bubble, user-profile, camera, filter, trash-plastic, trash-paper, location-pin, star, check-circle.
+
+1.4. Komponen Utama
+Buttons:
+
+Primary: Latar EcoGreen, teks NeutralWhite. Untuk aksi utama seperti "Publikasikan" atau "Hubungi".
+
+Secondary: Border EcoGreen, teks EcoGreen, latar transparan. Untuk aksi sekunder seperti "Lihat di Peta".
+
+Tertiary: Hanya teks dengan warna EcoGreen. Untuk aksi seperti "Batal" atau "Lainnya".
+
+Input Fields: Latar NeutralGrayLight, border tipis, dengan teks NeutralGrayDark. Saat aktif, border berubah menjadi EcoGreen.
+
+Card ("Lapak Sampah"): Desain kartu yang bersih dan padat informasi.
+
+Struktur: Gambar sampah (rasio 4:3) di bagian atas. Di bawahnya ada: Judul (Jenis Sampah), Estimasi Berat, Tag Harga (Buka Nego), Lokasi (Kecamatan & jarak), dan di bagian paling bawah ada foto profil kecil penjual, nama, dan rating bintang.
+
+Modals/Pop-ups: Kotak dialog dengan sudut tumpul (rounded corners), latar NeutralWhite, dan shadow lembut. Berisi judul, pesan, dan tombol aksi.
+
+Navigation:
+
+Bottom Navigation Bar: Latar NeutralWhite dengan 4 ikon: Beranda, Cari, Chat, Profil.
+
+Top Bar (Header): Judul halaman (H1) di kiri, dan tombol aksi kontekstual (jika ada) di kanan.
+
+Tags/Badges: Label kecil dengan sudut tumpul. Contoh: CuanYellow untuk "Buka Nego", InfoBlue untuk "Terverifikasi".
+
+2. Desain Alur Layar (Screen Flow Design)
+Berikut adalah rincian desain untuk setiap layar dalam tiga alur pengguna utama.
+
+Alur 1: Penjual Mempublikasikan Tawaran Sampah (Untuk Lena)
+Tujuan: Membuat proses menjual sampah terasa semudah mengunggah status.
+
+Halaman Utama (Beranda)
+
+Elemen Kunci: Header dengan sapaan, bottom navigation bar, dan tombol aksi utama (CTA) terapung di tengah bawah berbentuk + dengan label "Jual Sampah".
+
+Aksi Pengguna: Lena menekan tombol "Jual Sampah".
+
+Layar Ambil Foto
+
+Elemen Kunci: Tampilan kamera full-screen, tombol shutter, tombol untuk beralih ke galeri.
+
+Aksi Pengguna: Lena mengambil foto tumpukan sampahnya.
+
+Layar Detail Sampah
+
+Elemen Kunci: Pratinjau foto di atas. Form dengan field:
+
+Jenis Sampah: Terisi otomatis oleh AI (misal: "Kardus"), dapat diedit.
+
+Estimasi Berat: Input field numerik dengan pilihan satuan (kg, karung).
+
+Lokasi: Terisi otomatis (misal: "Ciseeng, Kab. Bogor"), tidak dapat diedit.
+
+Harga: Pilihan tombol: "Buka Nego" (default), "Ikuti Harga Pasar", "Tentukan Sendiri".
+
+Aksi Pengguna: Lena mengisi berat dan memilih opsi harga, lalu menekan tombol Primary "Lanjut ke Pratinjau".
+
+Layar Pratinjau & Publikasi
+
+Elemen Kunci: Tampilan final dari "Kartu Lapak Sampah" yang akan dilihat oleh pengepul. Tombol Primary besar "Publikasikan Sekarang".
+
+Aksi Pengguna: Lena menekan tombol publikasi.
+
+Hasil: Muncul Modal Pop-up sukses: "Mantap! Tawaranmu sudah tayang."
+
+Alur 2: Pembeli Mencari dan Menghubungi Penjual (Untuk Pengepul)
+Tujuan: Memberikan informasi yang relevan dan cara tercepat untuk menemukan pasokan.
+
+Halaman Cari Sampah
+
+Elemen Kunci:
+
+Tampilan Peta (Default): Peta dengan pin-pin lokasi sampah. Tombol "Filter" di pojok kanan atas.
+
+Tampilan Daftar: Tombol untuk beralih ke tampilan daftar yang berisi scroll vertikal dari Kartu Lapak Sampah.
+
+Aksi Pengguna: Pengepul menggunakan filter (jenis, jarak), menjelajahi peta atau daftar, lalu memilih satu tawaran yang menarik.
+
+Layar Detail Tawaran
+
+Elemen Kunci: Semua informasi dari penjual ditampilkan dengan jelas: galeri foto, deskripsi, lokasi, info penjual (termasuk skor rating). Di bagian bawah, tombol Primary yang menonjol: "💬 Hubungi & Nego".
+
+Aksi Pengguna: Pengepul menekan tombol untuk memulai percakapan.
+
+Alur 3: Komunikasi & Penyelesaian Transaksi
+Tujuan: Memfasilitasi negosiasi yang lancar dan konfirmasi yang aman.
+
+Layar Chat
+
+Elemen Kunci: Tampilan percakapan standar. Header menampilkan nama dan rating lawan bicara. Saat chat baru dimulai, muncul Tombol Chat Cepat di atas input field ("Masih tersedia?", "Bisa jemput sekarang?").
+
+Aksi Pengguna: Kedua pihak bernegosiasi dan menyepakati transaksi (harga, waktu, lokasi).
+
+Banner/Tombol Konfirmasi
+
+Elemen Kunci: Sebuah banner non-intrusif di bagian atas layar chat: "Tandai Transaksi Selesai".
+
+Aksi Pengguna: Setelah transaksi di dunia nyata selesai, kedua pengguna menekan tombol ini di perangkat masing-masing.
+
+Layar Rating & Ulasan
+
+Elemen Kunci: Segera setelah kedua pihak mengonfirmasi, muncul Modal Pop-up. Isinya: foto profil lawan bicara, pertanyaan "Bagaimana pengalaman transaksimu?", 5 bintang yang bisa dipilih, dan input field opsional untuk ulasan singkat.
+
+Aksi Pengguna: Memberi rating dan ulasan, lalu menekan tombol "Kirim".

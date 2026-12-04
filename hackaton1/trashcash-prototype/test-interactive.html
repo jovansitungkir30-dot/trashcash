@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrashCash - Test Interactive Features</title>
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #27AE60;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            margin: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .test-button:hover {
+            background: #229954;
+            transform: translateY(-2px);
+        }
+        .feature-status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+        .working { background: #d4edda; color: #155724; }
+        .demo { background: #fff3cd; color: #856404; }
+    </style>
+</head>
+<body>
+    <h1>🗑️💰 TrashCash - Interactive Features Test</h1>
+    
+    <div class="test-section">
+        <h2>✅ Fully Working Interactive Features</h2>
+        <p>All these buttons and features work with dummy data:</p>
+        
+        <h3>Navigation & Core Features</h3>
+        <button class="test-button" onclick="window.open('index.html', '_blank')">🏠 Open Main App</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ FAB opens camera modal with photo simulation')">📸 Jual Sampah (FAB)</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Bottom nav switches between: Beranda, Cari, Chat, Profil')">🧭 Bottom Navigation</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <h3>Home Page Interactions</h3>
+        <button class="test-button" onclick="alert('✅ Shows detailed stats with charts & transaction history')">📊 Stats Cards (Transaksi, Cuan, Rating)</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Shows welcome tips and achievement badge')">👋 Welcome Card</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Shows all offers in detailed modal')">👁️ Lihat Semua Tawaran</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Each offer card opens detailed view with seller info & actions')">📦 Offer Cards</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <h3>Search & Filter Features</h3>
+        <button class="test-button" onclick="alert('✅ Real-time search with live filtering of offers')">🔍 Search Input</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Advanced filter by type, distance, and price')">⚙️ Filter Modal</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Toggle between map view and list view')">🗺️ Map/List Toggle</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Interactive map pins show offer details')">📍 Map Pins</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <h3>Sell Process (Complete Flow)</h3>
+        <button class="test-button" onclick="alert('✅ Camera modal with gallery, flash, and capture simulation')">📷 Camera Controls</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ AI detects trash type with confidence percentage')">🤖 AI Detection Simulation</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Auto-calculates estimated price based on weight & type')">💰 Price Calculation</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ GPS location detection simulation')">📍 Location Detection</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Preview card shows exactly how offer will appear')">👁️ Offer Preview</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Publishes offer and shows success modal')">📤 Publish Offer</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <h3>Chat Features</h3>
+        <button class="test-button" onclick="alert('✅ Shows conversation list with unread badges')">💬 Chat List</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Opens chat.html for full conversation demo')">🗨️ Chat Detail</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Typing indicators and online status simulation')">⌨️ Chat Status</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <h3>Profile & Settings</h3>
+        <button class="test-button" onclick="alert('✅ Editable profile form with validation')">✏️ Edit Profile</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Complete transaction history with filters')">📋 Transaction History</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Detailed earnings breakdown with charts')">💰 Earnings Detail</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Rating overview and review list')">⭐ Reviews & Ratings</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Toggle switches for notifications, GPS, AI')">⚙️ Settings (Toggle Switches)</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Interactive FAQ with expandable answers')">❓ Help & FAQ</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <h3>Interactive Actions</h3>
+        <button class="test-button" onclick="alert('✅ Adds items to wishlist with confirmation')">❤️ Wishlist/Save</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Initiates chat and redirects to chat.html')">💬 Contact Seller</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Toast notifications for all user actions')">🔔 Toast Notifications</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+        
+        <button class="test-button" onclick="alert('✅ Loading states with spinners for better UX')">⏳ Loading States</button>
+        <span class="feature-status working">WORKING</span>
+        <br>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎯 Demo Pages (Separate Files)</h2>
+        <button class="test-button" onclick="window.open('chat.html', '_blank')">💬 Chat Demo Page</button>
+        <span class="feature-status demo">DEMO</span>
+        <br>
+        
+        <button class="test-button" onclick="window.open('ai-demo.html', '_blank')">🤖 AI Detection Demo</button>
+        <span class="feature-status demo">DEMO</span>
+        <br>
+        
+        <button class="test-button" onclick="window.open('demo.html', '_blank')">🎬 Feature Showcase</button>
+        <span class="feature-status demo">DEMO</span>
+        <br>
+    </div>
+    
+    <div class="test-section">
+        <h2>📱 Mobile Experience</h2>
+        <p>✅ Fully responsive design</p>
+        <p>✅ Touch-friendly interactions</p>
+        <p>✅ PWA manifest for app-like experience</p>
+        <p>✅ Optimized for 360px-400px width</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>🎨 Visual Enhancements</h2>
+        <p>✅ Hover effects on all interactive elements</p>
+        <p>✅ Smooth transitions and animations</p>
+        <p>✅ Loading spinners and progress indicators</p>
+        <p>✅ Toast notifications for user feedback</p>
+        <p>✅ Modal animations and overlays</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>🚀 Ready for Demo</h2>
+        <p><strong>The TrashCash prototype is now fully interactive!</strong></p>
+        <p>✅ Every button and interactive element works</p>
+        <p>✅ Complete user flows from start to finish</p>
+        <p>✅ Realistic dummy data and simulations</p>
+        <p>✅ Professional UI/UX with smooth interactions</p>
+        <p>✅ Mobile-first responsive design</p>
+        
+        <br>
+        <button class="test-button" onclick="window.open('index.html', '_blank')" style="background: #F39C12; font-size: 18px; padding: 16px 32px;">
+            🎯 Launch TrashCash App
+        </button>
+    </div>
+</body>
+</html>

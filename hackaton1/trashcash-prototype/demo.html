@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrashCash Demo - Feature Showcase</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --eco-green: #27AE60;
+            --cuan-yellow: #F39C12;
+            --neutral-white: #FFFFFF;
+            --neutral-gray-light: #F2F2F7;
+            --neutral-gray-medium: #8A8A8E;
+            --neutral-gray-dark: #1C1C1E;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, var(--eco-green), #2ECC71);
+            min-height: 100vh;
+            color: white;
+        }
+        
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+        
+        .tagline {
+            font-size: 20px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .demo-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .demo-card:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+        
+        .demo-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+        
+        .demo-card p {
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .demo-btn {
+            background: white;
+            color: var(--eco-green);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.2s ease;
+        }
+        
+        .demo-btn:hover {
+            background: var(--neutral-gray-light);
+            transform: translateY(-2px);
+        }
+        
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 16px;
+            margin: 40px 0;
+        }
+        
+        .feature-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: left;
+        }
+        
+        .feature-icon {
+            font-size: 32px;
+            margin-bottom: 12px;
+        }
+        
+        .footer {
+            margin-top: 60px;
+            opacity: 0.8;
+        }
+        
+        .tech-stack {
+            margin: 40px 0;
+            padding: 24px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+        }
+        
+        .tech-item {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            margin: 4px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <div class="logo">🗑️💰 TrashCash</div>
+        <div class="tagline">Mengubah Sampah Jadi Cuan - Marketplace Sampah Digital</div>
+        
+        <div class="demo-grid">
+            <div class="demo-card">
+                <h3>📱 Main App</h3>
+                <p>Aplikasi utama dengan fitur lengkap: jual sampah, cari tawaran, chat, dan profil pengguna</p>
+                <a href="index.html" class="demo-btn">Buka Aplikasi</a>
+            </div>
+            
+            <div class="demo-card">
+                <h3>💬 Chat Demo</h3>
+                <p>Demo fitur chat lengkap dengan negosiasi, quick replies, dan rating system</p>
+                <a href="chat.html" class="demo-btn">Lihat Chat</a>
+            </div>
+            
+            <div class="demo-card">
+                <h3>🤖 AI Detection</h3>
+                <p>Demo teknologi AI untuk deteksi otomatis jenis sampah dari foto</p>
+                <a href="ai-demo.html" class="demo-btn">Coba AI</a>
+            </div>
+        </div>
+        
+        <div class="tech-stack">
+            <h3 style="margin-bottom: 20px;">🛠️ Tech Stack</h3>
+            <span class="tech-item">HTML5</span>
+            <span class="tech-item">CSS3</span>
+            <span class="tech-item">Vanilla JavaScript</span>
+            <span class="tech-item">Mobile-First Design</span>
+            <span class="tech-item">Progressive Web App Ready</span>
+        </div>
+        
+        <div class="features-list">
+            <div class="feature-item">
+                <div class="feature-icon">📸</div>
+                <h4>AI Photo Detection</h4>
+                <p>Deteksi otomatis jenis sampah dari foto</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">🗺️</div>
+                <h4>Maps Integration</h4>
+                <p>Peta lokasi tawaran dan pencarian radius</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">💬</div>
+                <h4>Real-time Chat</h4>
+                <p>Sistem chat untuk negosiasi dan koordinasi</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">⭐</div>
+                <h4>Rating System</h4>
+                <p>Sistem rating dan review untuk kepercayaan</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">💰</div>
+                <h4>Price Negotiation</h4>
+                <p>Sistem nego harga yang fleksibel</p>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <h4>Transaction History</h4>
+                <p>Riwayat transaksi dan analytics</p>
+            </div>
+        </div>
+        
+        <div style="background: rgba(255, 255, 255, 0.1); padding: 24px; border-radius: 16px; margin: 40px 0;">
+            <h3 style="margin-bottom: 20px;">🎯 MVP Features</h3>
+            <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                <p>✅ <strong>Flow Penjual:</strong> Foto sampah → Input detail → Publikasi tawaran</p>
+                <p>✅ <strong>Flow Pembeli:</strong> Cari di peta/list → Lihat detail → Chat negosiasi</p>
+                <p>✅ <strong>Komunikasi:</strong> Chat dengan quick replies → Konfirmasi transaksi → Rating</p>
+                <p>✅ <strong>UI/UX:</strong> Design system konsisten → Mobile responsive → Animasi smooth</p>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p><strong>TrashCash MVP Prototype</strong></p>
+            <p>Menghubungkan penjual sampah dengan pengepul melalui teknologi digital</p>
+            <p style="margin-top: 20px; font-size: 14px;">
+                🌱 Ramah Lingkungan • 💰 Menguntungkan • 🤝 Terpercaya • 📱 Mudah Digunakan
+            </p>
+        </div>
+    </div>
+</body>
+</html>
