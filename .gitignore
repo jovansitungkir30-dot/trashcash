@@ -29,7 +29,7 @@ migrate_working_dir/
 .flutter-plugins-dependencies
 .pub-cache/
 .pub/
-/build/
+# /build/ is committed on purpose: Vercel serves build/web
 
 # Symbolication related
 app.*.symbols
@@ -47,3 +47,5 @@ app.*.map.json
 node_modules/
 .vercel/
 *.json.bak
+/build/*
+!/build/web/
