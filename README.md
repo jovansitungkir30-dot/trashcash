@@ -224,13 +224,11 @@ The long-term vision for **Trashcash** is lasting social and environmental impac
 
 Built with ❤️ by a team of passionate developers and environmentalists:
 
-| Name | Role | Contribution |
-|------|------|--------------|
-| **Johanes Enda** | Project Lead & Full-Stack Developer | Architecture, Backend API, AI Integration |
-| **Jonathan Kevin** | Mobile Developer | Flutter UI/UX, State Management |
-| **Jovan Diego** | Business Model | Computer Vision, Model Training |
-| **Joshua Pratama** | Data Collection | User Interface, User Experience Design |
-| **David Sam** | Backend Developer | Database Design, API Development |
+| Name |
+|------|
+| **Johanes Enda** |
+| **Jovan** |
+| **Cavin Agustinus Sitorus** |
 
 ### How to Contribute
 1. Fork this repository
