@@ -19,6 +19,40 @@ class _LoginPageState extends State<LoginPage> {
   bool _showPassword = false;
   bool _loading = false;
 
+  static const _demoName = 'Demo User';
+  static const _demoEmail = 'demo@trashcash.app';
+  static const _demoPassword = 'demo1234';
+  static const _demoPhone = '081234567890';
+
+  /// Signs in with a ready-made demo account (overwrites the locally stored
+  /// account, since the app keeps a single account per device).
+  Future<void> _useDemoAccount() async {
+    setState(() => _loading = true);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('user_name', _demoName);
+      await prefs.setString('user_phone', _demoPhone);
+      await prefs.setString('user_email', _demoEmail);
+      await prefs.setString('user_password', _demoPassword);
+      await prefs.setInt('user_id', 1);
+      await prefs.setBool('is_logged_in', true);
+      if (!mounted) return;
+      Navigator.of(context).pushAndRemoveUntil(
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+        (Route<dynamic> route) => false,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _loading = false);
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Failed to open the demo account.'),
+          backgroundColor: Colors.red,
+        ),
+      );
+    }
+  }
+
   Future<void> _handleSubmit() async {
     if (!_formKey.currentState!.validate()) return;
     _formKey.currentState!.save();
@@ -188,6 +222,31 @@ class _LoginPageState extends State<LoginPage> {
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold),
                             ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+
+                  // Demo account
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      onPressed: _loading ? null : _useDemoAccount,
+                      icon: const Icon(Icons.play_circle_outline,
+                          color: Color(0xFF2E8B57)),
+                      label: const Text(
+                        'Use Demo Account',
+                        style: TextStyle(
+                            fontSize: 16,
+                            color: Color(0xFF2E8B57),
+                            fontWeight: FontWeight.bold),
+                      ),
+                      style: OutlinedButton.styleFrom(
+                        padding: const EdgeInsets.symmetric(vertical: 14),
+                        side: const BorderSide(color: Color(0xFF2E8B57)),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(30),
+                        ),
+                      ),
                     ),
                   ),
                   const SizedBox(height: 20),

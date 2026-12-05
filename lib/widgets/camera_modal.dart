@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:typed_data';
+import '../services/marketplace_service.dart';
 import '../services/scan_service.dart';
 import 'ai_analysis_loading.dart';
 
@@ -769,25 +770,54 @@ class _PhotoPreviewModalState extends State<PhotoPreviewModal> {
   }
 
   void _showPublishPreview() {
+    final title = _typeController.text.trim();
+    final weight = _weightController.text.trim();
+    final price = _priceController.text.trim();
+    if (title.isEmpty ||
+        title.toLowerCase() == 'not detected' ||
+        price.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Please fill in the waste type and price first.')),
+      );
+      return;
+    }
+
+    final messenger = ScaffoldMessenger.of(context);
+    final navigator = Navigator.of(context);
     showDialog(
       context: context,
-      builder: (context) => AlertDialog(
+      builder: (dialogContext) => AlertDialog(
         title: const Text('Publish Offer'),
-        content: const Text('Your offer will be published to the marketplace.'),
+        content: Text(
+            'Your offer "$title" will be published to the marketplace.'),
         actions: [
           TextButton(
-            onPressed: () => Navigator.pop(context),
+            onPressed: () => Navigator.pop(dialogContext),
             child: const Text('Cancel'),
           ),
           ElevatedButton(
-            onPressed: () {
-              Navigator.pop(context); // Close dialog
-              Navigator.pop(context); // Close preview modal
-              Navigator.pop(context); // Close camera modal
-
-              ScaffoldMessenger.of(context).showSnackBar(
+            onPressed: () async {
+              Navigator.pop(dialogContext); // Close dialog
+              try {
+                await MarketplaceService.addListing(
+                  title: title,
+                  price: price,
+                  weight: weight.isEmpty ? '-' : '$weight $_selectedUnit',
+                  photo: widget.image,
+                );
+              } catch (e) {
+                messenger.showSnackBar(
+                  SnackBar(content: Text('Failed to publish offer: $e')),
+                );
+                return;
+              }
+              navigator.pop(); // Close preview modal
+              navigator.pop(); // Close camera modal
+              messenger.showSnackBar(
                 const SnackBar(
-                  content: Text('Offer published successfully!'),
+                  content: Text(
+                      'Offer published! Check it in the Marketplace tab.'),
                   backgroundColor: Colors.green,
                 ),
               );

@@ -1,6 +1,8 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:gunadarma_hackathon/app_styles.dart';
 import 'package:gunadarma_hackathon/models/marketplace_item.dart';
+import 'package:gunadarma_hackathon/services/marketplace_service.dart';
 
 class MarketplaceScreen extends StatefulWidget {
   const MarketplaceScreen({super.key});
@@ -15,7 +17,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
   final Set<String> _cart = {};
 
   // Data dummy
-  final List<MarketplaceItem> _items = [
+  static final List<MarketplaceItem> _dummyItems = [
     MarketplaceItem(id: '1', title: 'PET Plastic Bottles', image: 'lib/assets/images/botolplastik1.jpg', material: 'Plastic', price: 'Rp 5.000', weight: '1 kg', seller: 'Recycling Shop'),
     MarketplaceItem(id: '2', title: 'Clear Plastic Bottles', image: 'lib/assets/images/botolplastik2.jpg', material: 'Plastic', price: 'Rp 6.500', weight: '2 kg', seller: 'Mr. Budi'),
     MarketplaceItem(id: '3', title: 'Used Cardboard', image: 'lib/assets/images/kardus1.jpeg', material: 'Paper', price: 'Rp 3.000', weight: '5 kg', seller: 'Sejahtera Waste Bank'),
@@ -28,7 +30,63 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
     MarketplaceItem(id: '10', title: 'Newspapers & Magazines', image: 'lib/assets/images/kertasbekas2.jpg', material: 'Paper', price: 'Rp 2.500', weight: '6 kg', seller: 'Mr. Dedi'),
   ];
 
-  final List<String> _materials = ['All', 'Plastic', 'Cans', 'Paper', 'Metal'];
+  // Listings published from the scan flow (persisted on the device).
+  List<MarketplaceItem> _userItems = [];
+
+  List<MarketplaceItem> get _items => [..._userItems, ..._dummyItems];
+
+  final List<String> _materials = [
+    'All',
+    'Plastic',
+    'Cans',
+    'Paper',
+    'Metal',
+    'Other'
+  ];
+
+  @override
+  void initState() {
+    super.initState();
+    _loadUserItems();
+  }
+
+  Future<void> _loadUserItems() async {
+    final items = await MarketplaceService.loadListings();
+    if (!mounted) return;
+    setState(() => _userItems = items);
+  }
+
+  Future<void> _deleteListing(MarketplaceItem item) async {
+    await MarketplaceService.removeListing(item.id);
+    if (!mounted) return;
+    setState(() {
+      _userItems.removeWhere((e) => e.id == item.id);
+      _cart.remove(item.id);
+    });
+  }
+
+  Widget _itemImage(MarketplaceItem item,
+      {double? width, double? height, BoxFit fit = BoxFit.cover}) {
+    final placeholder = Container(
+      width: width,
+      height: height,
+      color: Colors.grey[200],
+      child: const Icon(Icons.image, color: Colors.grey),
+    );
+    if (item.imageBase64 != null) {
+      try {
+        return Image.memory(base64Decode(item.imageBase64!),
+            width: width, height: height, fit: fit);
+      } catch (_) {
+        return placeholder;
+      }
+    }
+    return Image.asset(item.image,
+        width: width,
+        height: height,
+        fit: fit,
+        errorBuilder: (_, __, ___) => placeholder);
+  }
 
   void _toggleCart(MarketplaceItem item) {
     setState(() {
@@ -107,8 +165,7 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
                               contentPadding: EdgeInsets.zero,
                               leading: ClipRRect(
                                 borderRadius: BorderRadius.circular(8),
-                                child: Image.asset(item.image,
-                                    width: 52, height: 52, fit: BoxFit.cover),
+                                child: _itemImage(item, width: 52, height: 52),
                               ),
                               title: Text(item.title,
                                   maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -306,13 +363,39 @@ class _MarketplaceScreenState extends State<MarketplaceScreen> {
           SizedBox(
             height: 130,
             width: double.infinity,
-            child: Image.asset(
-              item.image,
-              fit: BoxFit.cover,
-              errorBuilder: (_, __, ___) => Container(
-                color: Colors.grey[200],
-                child: const Icon(Icons.image, color: Colors.grey),
-              ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                _itemImage(item),
+                if (item.isUserListing)
+                  Positioned(
+                    top: 8,
+                    left: 8,
+                    child: Container(
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: AppColors.primaryGreen,
+                        borderRadius: BorderRadius.circular(10),
+                      ),
+                      child: const Text('From scan',
+                          style: TextStyle(color: Colors.white, fontSize: 11)),
+                    ),
+                  ),
+                if (item.isUserListing)
+                  Positioned(
+                    top: 2,
+                    right: 2,
+                    child: IconButton(
+                      tooltip: 'Delete listing',
+                      visualDensity: VisualDensity.compact,
+                      style: IconButton.styleFrom(
+                          backgroundColor: Colors.white70),
+                      icon: const Icon(Icons.delete_outline, size: 18),
+                      onPressed: () => _deleteListing(item),
+                    ),
+                  ),
+              ],
             ),
           ),
           Padding(
