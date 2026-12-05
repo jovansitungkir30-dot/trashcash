@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:typed_data';
+import 'package:flutter/foundation.dart';
 import 'package:image/image.dart' as img;
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/marketplace_item.dart';
@@ -9,6 +10,9 @@ import '../models/marketplace_item.dart';
 class MarketplaceService {
   static const _key = 'marketplace_listings';
   static const _maxListings = 30;
+
+  /// Bumped whenever listings change, so an open marketplace can reload.
+  static final ValueNotifier<int> changes = ValueNotifier(0);
 
   static Future<List<MarketplaceItem>> loadListings() async {
     final prefs = await SharedPreferences.getInstance();
@@ -50,6 +54,7 @@ class MarketplaceService {
     final items = await loadListings();
     items.insert(0, item);
     await _save(items.take(_maxListings).toList());
+    changes.value++;
     return item;
   }
 
@@ -57,6 +62,7 @@ class MarketplaceService {
     final items = await loadListings();
     items.removeWhere((e) => e.id == id);
     await _save(items);
+    changes.value++;
   }
 
   /// Small JPEG so many listings fit in localStorage (~5 MB on web).
